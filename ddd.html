@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica Flexbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina">
+
+  <nav class="navbar">
+    <a href="#">Inicio</a>
+    <a href="#">Características</a>
+    <a href="#">Servicios</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Bienvenidos a nuestro sitio</h1>
+      <p>Bienvenido a mis huevosssss yeaaaaa</p>    
+        <form action="/enviar" method="post">
+          <div class="card2">
+          <label for="Nombre">Nombre:</label>
+          <input type="text" class="inputFormulario" required>
+          </div>
+          <div class="card2">
+          <label for="correo">Correo:</label>
+          <input type="email"class="inputFormulario" required>
+          </div>
+          <div class="card2">
+          <label for="mensaje">Mensaje:</label>
+          <textarea class="inputFormulario" minlength="10" maxlength="80"></textarea>
+          </div>
+          <div class="card2">
+          <button type="submit">Enviar</button>
+          </div>
+        </form>
+    </div>
+  </header>
+
+  <main class="cuerpo">
+    <div class="card">
+      <h3>Característica 1</h3>
+      <p>Descripción de tarjeta.</p>
+    </div>
+    <div class="card">
+      <h3>Característica 2</h3>
+      <p>Descripción de tarjeta.</p>
+    </div>
+    <div class="card">
+      <h3>Característica 3</h3>
+      <p>DDescripción de tarjeta.</p>
+    </div>
+        <div class="card">
+      <h3>Cambiar tema del fondo</h3>
+      <button id="boton-tema">🌙 Modo oscuro</button>
+    </div>
+        <div class="card">
+      <h3>Hora actual</h3>
+      <p id="saludo">hi</p>
+    </div>
+  </main>
+  <div class="contacto">
+    <div class="card">
+      <h3>contacto :v</h3>
+    </div>
+  </div>
+  <nav class="piePagina">
+    <a >sigma</a>
+    <a >void</a>
+    <a >prime</a>
+    <a >chat</a>
+  </nav>
+<style>
+/* Estilos generales básicos */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  transition: background-color 0.5s ease;
+}
+
+.pagina {
+  background-color: #f4f4f4;
+  display: grid;
+  grid-template-areas:
+    "header"
+    "hero"
+    "servicios"
+    "contacto"
+    "footer";
+}
+.pagina.modo-oscuro {
+  background-color: #333;
+}
+/* 1. Estilos para el Menú de navegación */
+.navbar {
+  grid-area: header;
+  display: flex;
+  justify-content: space-around; /* Distribuye los ítems horizontalmente */
+  align-items: center;
+  background-color: #333;
+  padding: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+/* 2. Estilos para la Sección Hero (Centrado absoluto) */
+.hero {
+  grid-area: hero;
+  display: flex;
+  justify-content: center; /* Centrado horizontal */
+  align-items: center;     /* Centrado vertical */
+  height: 60vh;            /* Ocupa el 60% del alto de la pantalla */
+  background-color: #f4f4f4;  
+  text-align: center;
+}
+.hero.modo-oscuro {
+  background-color: #4b4a4a;
+  color: white;
+}
+
+.cuerpo {
+  grid-area: servicios;
+  display: flex;
+  flex-wrap: wrap;         /* Permite que bajen si no caben */
+  gap: 20px;               /* Separación entre tarjetas */
+  padding: 40px 20px;
+  justify-content: center;
+  background-color: #f4f4f4;
+
+}
+.cuerpo.modo-oscuro {
+  background-color: #4b4a4a;
+  color: white;
+}
+.card {
+  flex: 1 1 280px;         /* Crecen, se encogen y tienen base de 280px */
+  max-width: 400px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.card.modo-oscuro {
+  background-color: #5f5e5e;
+  border: 1px solid #1c1c1c;
+  color: rgb(255, 255, 255);
+}
+.card2 {
+  flex: 1 1 280px;         /* Crecen, se encogen y tienen base de 280px */
+  max-width: 400px;
+  align-items: center; 
+  justify-content: center;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.card2.modo-oscuro {
+  background-color: #5f5e5e;
+  border: 1px solid #1c1c1c;
+  color: rgb(255, 255, 255);
+}
+.Formulario {
+  background-color: #f4f4f4;
+  color:#121212;
+}
+.Formulario.modo-oscuro {
+  background-color: #5f5e5e;
+  color: rgb(255, 255, 255);
+}
+textarea {
+    width: 300px;
+    height: 40px;
+}
+.inputFormulario {
+    background-color: #f6fafd;
+    color: black;
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 3px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.inputFormulario.modo-oscuro {
+    background-color: #bdb9b9;
+    color: rgb(2, 2, 2);
+}
+.contacto {
+  grid-area: contacto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+.contacto.modo-oscuro {
+  background-color: #4b4a4a;
+  color: white;
+}
+.piePagina {
+  grid-area: footer;
+  display: flex;
+  justify-content: space-around;
+  background-color: #333;
+  color: white;
+  padding: 15px;
+}
+</style>
+</body>
+<script src="dh.js" defer></script>
+</html>
